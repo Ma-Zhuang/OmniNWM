@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="36" viewBox="0 0 188 36">
+  <title>Interactive Demo</title>
+  <rect width="188" height="36" rx="8" fill="#086C67"/>
+  <path transform="translate(12 8) scale(.83)" d="M3 5h18v12H3z M8 21h8 M12 17v4 M10 8l5 3-5 3Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="108.0" y="23" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Interactive Demo</text>
+</svg>

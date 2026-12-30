@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="36" viewBox="0 0 151 36">
+  <title>Project Page</title>
+  <rect width="151" height="36" rx="8" fill="#244767"/>
+  <path transform="translate(12 8) scale(.83)" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3c-5 5-5 13 0 18 5-5 5-13 0-18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="89.5" y="23" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Project Page</text>
+</svg>

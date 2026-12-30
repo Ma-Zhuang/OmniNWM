@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>OmniNWM-fast · Drive Studio</title>
+    <link rel="icon" href="mark.svg?v=2" />
+    <link rel="stylesheet" href="studio.css?v=light2" />
+    <script defer src="field.js"></script>
+    <script defer src="studio.js?v=studio3"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="mark.svg?v=2" width="35" height="35" alt="" />OmniNWM-fast <span>Drive Studio</span></h1>
+        <nav aria-label="Scenes">
+          <button data-scene="0795">Day junction</button>
+          <button data-scene="1066">Night drive</button>
+        </nav>
+        <button id="help" aria-label="Replay controls">? &nbsp; Guide</button>
+      </header>
+      <section class="meta">
+        <strong id="mode">Replay</strong><span id="status" role="status">Loading scene…</span>
+        <span id="speed"></span><span id="turn"></span>
+      </section>
+      <section class="panels" aria-label="Synchronized outputs">
+        <article>
+          <h2>Front camera <button id="route" aria-pressed="true">Path</button></h2>
+          <div class="camera">
+            <img id="rgb" alt="" /><svg viewBox="0 0 800 448"><polygon id="path" /></svg>
+          </div>
+        </article>
+        <article>
+          <h2>Metric depth <small>meters</small></h2>
+          <img id="depth" alt="" />
+        </article>
+        <article>
+          <h2>Semantics</h2>
+          <img id="semantics" alt="" />
+        </article>
+        <div class="stack">
+          <article>
+            <h2>Occupancy</h2>
+            <img id="occupancy" alt="" />
+          </article>
+          <article>
+            <h2>LiDAR</h2>
+            <img id="lidar" alt="" />
+          </article>
+        </div>
+        <article class="map">
+          <h2>4D Gaussian field <button id="top">BEV</button><button id="reset">Reset</button></h2>
+          <canvas
+            tabindex="0"
+            aria-label="Gaussian centers. Drag to orbit, shift-drag to pan, scroll to zoom."
+          ></canvas>
+          <small>Drag to orbit · Shift + drag to pan · Scroll to zoom</small>
+        </article>
+        <div class="stack views">
+          <article>
+            <h2>Novel view <small id="pose"></small></h2>
+            <img id="raw" alt="" />
+          </article>
+          <article>
+            <h2>Refined view</h2>
+            <img id="refined" alt="" />
+          </article>
+        </div>
+      </section>
+      <footer>
+        <button id="play">Play</button>
+        <button id="restart" title="Restart scene" aria-label="Restart scene">↺</button>
+        <button id="next" title="Advance" aria-label="Advance">▸│</button>
+        <input type="range" min="0" max="32" value="0" id="seek" aria-label="Frame" />
+        <output id="counter">01 / 33</output>
+        <select id="rate" aria-label="Playback speed">
+          <option value=".5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </footer>
+    </main>
+    <dialog>
+      <form method="dialog"><button>Close</button></form>
+      <h3>Drive Studio</h3>
+      <p>
+        <b>Replay</b> · Explore two recorded rollouts. Press Space to pause, scrub the timeline, or toggle
+        the projected path. The two lower views follow a recorded camera sweep.
+      </p>
+      <p>
+        <b>Map</b> · Drag to orbit, wheel or pinch to zoom, and Shift + drag to pan. BEV looks down on the
+        ego path. Reset restores tracking.
+      </p>
+      <p>
+        <b>Playback</b> · Use the arrow keys to step through the frames. Pick 0.5× to
+        inspect a turn or 2× to follow the route at double speed.
+      </p>
+    </dialog>
+  </body>
+</html>

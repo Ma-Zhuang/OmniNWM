@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="36" viewBox="0 0 114 36">
+  <title>Weights</title>
+  <rect width="114" height="36" rx="8" fill="#77500A"/>
+  <path transform="translate(12 8) scale(.83)" d="M12 3v12m-5-5 5 5 5-5 M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="71.0" y="23" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Weights</text>
+</svg>
