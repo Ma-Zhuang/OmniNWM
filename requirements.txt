@@ -1,0 +1,13 @@
+accelerate>=1.2
+diffusers==0.32.2
+einops>=0.8
+huggingface_hub>=0.34,<1
+imageio[ffmpeg]
+liger-kernel==0.5.2
+numpy>=1.26,<2
+nuscenes-devkit==1.2.0
+opencv-python-headless==4.10.0.84
+Pillow>=10
+safetensors>=0.4.5
+scipy>=1.11
+transformers==4.56.0

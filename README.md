@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#quick-start"><b>Run Drive Studio</b></a> &nbsp; · &nbsp;
   <a href="https://omninwm-fast.pages.dev/#demos">Explore online</a> &nbsp; · &nbsp;
+  <a href="#generate-video"><b>Generate video</b></a> &nbsp; · &nbsp;
   <a href="#gallery">Gallery</a> &nbsp; · &nbsp;
   <a href="#results">Results</a> &nbsp; · &nbsp;
   <a href="#releases">Releases</a>
@@ -38,6 +39,49 @@ python -m tools.serve
 Open [localhost:8084](http://127.0.0.1:8084). Press **Space** to pause, drag the **4D Gaussian field** to orbit the scene, then step through the recording with **← / →**. Switch to **Night drive** to inspect the oncoming headlights and their LiDAR returns.
 
 The map responds to your mouse. The driving sequence and camera sweep are recorded model outputs. [Full controls](demo/README.md) · [Live driving preview](assets/videos/keyboard.mp4)
+
+## Generate video
+
+**v0.2** takes one front-camera image and a recorded ego trajectory. Choose two or four denoising steps to generate synchronized RGB, metric depth and nine-class semantics at 448 × 800.
+
+### Install
+
+Run the commands from the repository root on Linux with a BF16-capable NVIDIA GPU and a CUDA toolkit matching PyTorch. The example uses CUDA 12.4.
+
+```bash
+conda create -n omninwm-fast python=3.11 -y
+conda activate omninwm-fast
+pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+pip install flash-attn==2.7.4.post1 --no-build-isolation
+```
+
+### Prepare a trajectory
+
+Keep the original [nuScenes](https://www.nuscenes.org/nuscenes) directory layout under `data/nuscenes`. This example uses the trainval split. For nuScenes mini, use `--version v1.0-mini --scene scene-0061`.
+
+```bash
+python -m tools.prepare_nuscenes --root data/nuscenes --scene scene-0562 --frames 33
+```
+
+The command saves `outputs/input.npz` with the first CAM_FRONT image, calibration and ego poses at camera timestamps. Only the first image is read. Use `--start` to offset the first camera frame and choose a length of `4k + 1` frames, such as 17, 33 or 65.
+
+### Run inference
+
+Download the [shared VAE and one generator](https://huggingface.co/Arlolo0/omninwm-fast/tree/main). Set `STEPS=2` or `STEPS=4` before running the same commands. Each generator occupies about 24 GB on disk.
+
+```bash
+STEPS=4
+hf download Arlolo0/omninwm-fast --local-dir pretrained --include "${STEPS}step/model/*" "hunyuan_vae.safetensors"
+python -m tools.inference --steps "$STEPS" --input outputs/input.npz --seed 1024
+```
+
+The [inference config](configs/inference.json) selects the corresponding schedule. Each run writes to `outputs/4step/` or `outputs/2step/`.
+
+| Output | Contents |
+| --- | --- |
+| `rgb.mp4`, `depth.mp4`, `semantic.mp4` | Synchronized 12 FPS previews. Depth uses Viridis from 1 to 80 m. |
+| `rollout.npz` | RGB frames (`rgb`), depth in meters (`depth_m`, zero for invalid pixels), class IDs (`semantic_id`), calibration, poses and timestamps. |
 
 ## Gallery
 
@@ -108,7 +152,7 @@ The rates describe separate stages. With all three video modalities decoded, the
 ## Releases
 
 - [x] **v0.1** · [Paper](https://arxiv.org/abs/2612.46525), [project page](https://omninwm-fast.pages.dev/), [pretrained weights](https://huggingface.co/Arlolo0/omninwm-fast/tree/main) and [Drive Studio Replay](demo/README.md)
-- [ ] **v0.2** · Two- and four-step RGB, depth and semantic generation
+- [x] **v0.2** · [Two- and four-step RGB, depth and semantic generation](#generate-video)
 - [ ] **v0.3** · Joint occupancy and LiDAR prediction
 - [ ] **v0.4** · Streaming 4D reconstruction and novel-view refinement
 - [ ] **v1.0** · Live driving and multi-GPU deployment
@@ -116,4 +160,4 @@ The rates describe separate stages. With all three video modalities decoded, the
 
 ## License
 
-The demo code is available under the [Apache License 2.0](LICENSE).
+The code is available under the [Apache License 2.0](LICENSE).

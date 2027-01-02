@@ -1,0 +1,34 @@
+{
+  "model": {
+    "in_channels": 192,
+    "hidden_size": 3072,
+    "depth": 19,
+    "depth_single_blocks": 38,
+    "num_heads": 24,
+    "mlp_ratio": 4.0,
+    "axes_dim": [16, 56, 56],
+    "theta": 10000,
+    "cross_view_list": [],
+    "qkv_bias": true,
+    "fused_qkv": false,
+    "use_liger_rope": true,
+    "use_depth": true,
+    "use_seg": true,
+    "use_multi_level_noise": true,
+    "is_causal": true,
+    "num_frame_per_block": 1,
+    "ar_teacher_forcing_mode": "clean_noisy",
+    "causal_attention_impl": "flex_blockmask",
+    "flow_objective": "anyflow_forward_map",
+    "anyflow_gate": 0.25
+  },
+  "schedules": {
+    "4": [1000, 750, 500, 250],
+    "2": [1000, 350]
+  },
+  "sampling": {
+    "context_noise": 64,
+    "kv_cache_sink_frames": 1,
+    "kv_cache_window_size": 9
+  }
+}
